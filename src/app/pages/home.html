@@ -1,0 +1,76 @@
+<section class="hero">
+  <h1>{{ language.plain(track().heading) }}</h1>
+  <p [innerHTML]="language.html(track().intro)"></p>
+  <a class="button" [routerLink]="track().path + '/lesson/' + track().entries[0].lesson.slug">
+    {{ language.plain({ en: 'Start Learning', gu: 'શીખવાનું શરૂ કરો' }) }}
+  </a>
+</section>
+
+<section class="container">
+  <div class="progress">
+    <span>
+      {{ done() }} / {{ track().entries.length }}
+      {{ language.plain({ en: 'lessons completed', gu: 'પાઠ પૂરા થયા' }) }}
+    </span>
+    <div class="progress-track"><div [style.width.%]="(done() / track().entries.length) * 100"></div></div>
+  </div>
+
+  <div class="filters">
+    <div class="chips">
+      <button type="button" [class.selected]="levelId() === 'all'" (click)="levelId.set('all')">
+        {{ language.plain({ en: 'All', gu: 'બધા' }) }}
+      </button>
+      @for (level of track().levels; track level.id) {
+        <button type="button" [class.selected]="levelId() === level.id" (click)="levelId.set(level.id)">
+          {{ language.plain(level.title) }}
+        </button>
+      }
+    </div>
+
+    <input
+      #box
+      type="search"
+      [value]="search()"
+      (input)="search.set(box.value)"
+      [placeholder]="language.plain({ en: 'Search a topic', gu: 'વિષય શોધો' })"
+      [attr.aria-label]="language.plain({ en: 'Search', gu: 'શોધો' })"
+    />
+  </div>
+
+  <div class="table-card">
+    <table class="lesson-table">
+      <thead>
+        <tr>
+          <th class="narrow">#</th>
+          <th>{{ language.plain({ en: 'Title', gu: 'વિષય' }) }}</th>
+          <th class="optional">{{ language.plain({ en: 'Level', gu: 'સ્તર' }) }}</th>
+          <th>{{ language.plain({ en: 'Difficulty', gu: 'અઘરાઈ' }) }}</th>
+          <th class="optional">{{ language.plain({ en: 'Time', gu: 'સમય' }) }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.lesson.slug) {
+          <tr [routerLink]="track().path + '/lesson/' + row.lesson.slug">
+            <td class="narrow">
+              @if (progress.isDone(row.lesson.slug)) {
+                <span class="done" [attr.aria-label]="language.plain({ en: 'Completed', gu: 'પૂરું થયું' })">✓</span>
+              } @else {
+                {{ row.number }}
+              }
+            </td>
+            <td>
+              <a [routerLink]="track().path + '/lesson/' + row.lesson.slug" [innerHTML]="language.html(row.lesson.title)"></a>
+            </td>
+            <td class="optional">{{ language.plain(row.level.title) }}</td>
+            <td [class]="'difficulty ' + row.lesson.difficulty.toLowerCase()">{{ row.lesson.difficulty }}</td>
+            <td class="optional">{{ row.lesson.minutes }} min</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">{{ language.plain({ en: 'No lesson found.', gu: 'કોઈ પાઠ મળ્યો નથી.' }) }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

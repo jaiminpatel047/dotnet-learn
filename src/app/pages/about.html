@@ -1,0 +1,75 @@
+<div class="container about">
+  <section class="creator">
+    <img class="creator-photo" [src]="profile.photo" [alt]="profile.name" />
+    <div>
+      <p class="eyebrow">{{ language.plain({ en: 'Creator of DotNetLearn', gu: 'DotNetLearn બનાવનાર' }) }}</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="role">{{ language.plain(profile.role) }}</p>
+      <p>{{ language.plain(profile.intro) }}</p>
+      <p class="place">{{ language.plain(profile.place) }}</p>
+      <div class="creator-links">
+        <a class="button" [href]="'mailto:' + profile.email">{{ language.plain({ en: 'Email me', gu: 'Email કરો' }) }}</a>
+        @for (link of profile.links; track link.url) {
+          <a class="button plain" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+        }
+      </div>
+      <p class="place">{{ profile.email }}</p>
+    </div>
+  </section>
+
+  <h2>{{ language.plain({ en: 'About me', gu: 'મારા વિશે' }) }}</h2>
+  @for (paragraph of story; track $index) {
+    <p>{{ language.plain(paragraph) }}</p>
+  }
+  <div class="gallery">
+    @for (photo of gallery; track photo) {
+      <img [src]="photo" [alt]="profile.name" loading="lazy" />
+    }
+  </div>
+
+  <h2>{{ language.plain({ en: 'Technologies I know', gu: 'મને આવડતી technology' }) }}</h2>
+  <ul class="technologies">
+    @for (technology of technologies; track technology.icon) {
+      <li>
+        <img [src]="'about/tech/' + technology.icon + '.svg'" alt="" loading="lazy" />
+        {{ technology.name }}
+      </li>
+    }
+  </ul>
+
+  <h2>{{ language.plain({ en: 'Experience', gu: 'અનુભવ' }) }}</h2>
+  @for (job of experience; track job.company) {
+    <section class="job">
+      <img [src]="job.logo" alt="" loading="lazy" />
+      <div>
+        <strong>{{ job.role }}</strong>
+        <p class="place">{{ job.company }} · {{ language.plain(job.period) }}</p>
+        <p>{{ language.plain(job.work) }}</p>
+      </div>
+    </section>
+  }
+
+  <h2>{{ language.plain({ en: 'Projects', gu: 'Projects' }) }}</h2>
+  <div class="cards">
+    @for (item of projects; track item.url) {
+      <a class="card" [href]="item.url" target="_blank" rel="noopener">
+        <img [src]="item.image" [alt]="item.title" loading="lazy" />
+        <strong>{{ item.title }}</strong>
+        <span>{{ language.plain(item.summary) }}</span>
+      </a>
+    }
+  </div>
+
+  <h2>{{ language.plain({ en: 'Articles', gu: 'Articles' }) }}</h2>
+  <div class="articles">
+    @for (item of articles; track item.url) {
+      <a [href]="item.url" target="_blank" rel="noopener">
+        <img [src]="item.image" alt="" loading="lazy" />
+        <span>
+          <strong>{{ item.title }}</strong>
+          <span class="place">{{ item.source }}</span>
+        </span>
+      </a>
+    }
+  </div>
+</div>

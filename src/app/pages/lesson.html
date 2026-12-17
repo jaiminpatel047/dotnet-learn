@@ -1,0 +1,111 @@
+<div class="lesson-layout">
+  <aside [class.open]="menuOpen()">
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="lesson-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      {{ language.plain({ en: 'All lessons', gu: 'બધા પાઠ' }) }} {{ menuOpen() ? '▲' : '▼' }}
+    </button>
+    <div class="menu" id="lesson-menu">
+      @for (level of track().levels; track level.id) {
+        <h4>{{ language.plain(level.title) }}</h4>
+        @for (item of level.lessons; track item.slug) {
+          <a [routerLink]="track().path + '/lesson/' + item.slug" [class.active]="item.slug === slug()">
+            <span>{{ language.plain(item.title) }}</span>
+            @if (progress.isDone(item.slug)) {
+              <span class="done">✓</span>
+            }
+          </a>
+        }
+      }
+    </div>
+  </aside>
+
+  @if (entry(); as current) {
+    <article>
+      <h1 [innerHTML]="language.html(current.lesson.title)"></h1>
+      <div class="meta">
+        <span [class]="'difficulty ' + current.lesson.difficulty.toLowerCase()">{{ current.lesson.difficulty }}</span>
+        <span>{{ current.lesson.minutes }} min</span>
+        <span>{{ language.plain(current.level.title) }}</span>
+      </div>
+      <p class="summary" [innerHTML]="language.html(current.lesson.summary)"></p>
+
+      @for (block of current.lesson.blocks; track $index) {
+        @switch (block.type) {
+          @case ('h') {
+            <h2 [innerHTML]="language.html(block.text)"></h2>
+          }
+          @case ('p') {
+            <p [innerHTML]="language.html(block.text)"></p>
+          }
+          @case ('tip') {
+            <div class="tip" [innerHTML]="language.html(block.text)"></div>
+          }
+          @case ('list') {
+            <ul>
+              @for (item of block.items; track $index) {
+                <li [innerHTML]="language.html(item)"></li>
+              }
+            </ul>
+          }
+          @case ('code') {
+            <app-code-block [code]="block.code" [output]="block.output" [language]="track().codeLanguage" />
+          }
+          @case ('table') {
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    @for (cell of block.head; track $index) {
+                      <th [innerHTML]="language.html(cell)"></th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of block.rows; track $index) {
+                    <tr>
+                      @for (cell of row; track $index) {
+                        <td [innerHTML]="language.html(cell)"></td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+
+      <button
+        type="button"
+        class="button complete"
+        [class.outline]="progress.isDone(current.lesson.slug)"
+        (click)="progress.toggle(current.lesson.slug)"
+      >
+        {{
+          progress.isDone(current.lesson.slug)
+            ? language.plain({ en: '✓ Completed', gu: '✓ પૂરું થયું' })
+            : language.plain({ en: 'Mark as completed', gu: 'પૂરું થયું તરીકે નોંધો' })
+        }}
+      </button>
+
+      <div class="pager">
+        @if (previous(); as item) {
+          <a [routerLink]="track().path + '/lesson/' + item.lesson.slug">← {{ language.plain(item.lesson.title) }}</a>
+        }
+        @if (next(); as item) {
+          <a class="next" [routerLink]="track().path + '/lesson/' + item.lesson.slug">{{ language.plain(item.lesson.title) }} →</a>
+        }
+      </div>
+    </article>
+  } @else {
+    <article>
+      <h1>{{ language.plain({ en: 'Lesson not found', gu: 'પાઠ મળ્યો નથી' }) }}</h1>
+      <a [routerLink]="track().path || '/'">{{ language.plain({ en: 'Go to all lessons', gu: 'બધા પાઠ પર જાઓ' }) }}</a>
+    </article>
+  }
+</div>
