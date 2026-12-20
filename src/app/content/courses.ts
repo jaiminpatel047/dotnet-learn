@@ -27,6 +27,7 @@ export const courses = [
   course('system-design', 'system-design', 'System Design', () => import('./system-design-track')),
   course('apis', 'apis', 'APIs', () => import('./apis-track')),
   course('microservices', 'microservices', 'Microservices', () => import('./microservices-track')),
+  course('backend-patterns', 'backend-patterns', 'Backend Patterns', () => import('./backend-patterns-track')),
   course('networks', 'networks', 'Networks', () => import('./networks-track')),
   course('linux', 'linux', 'Linux', () => import('./linux-track')),
   course('git', 'git', 'Git', () => import('./git-track')),

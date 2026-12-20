@@ -135,10 +135,15 @@ button {
 }
 
 .track-tabs {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
   gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
   background: var(--soft);
   border-radius: 8px;
   padding: 4px;
@@ -146,12 +151,30 @@ button {
   font-weight: 600;
 }
 
+.track-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.track-tabs::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+
 .track-tabs a {
+  flex: none;
   text-decoration: none;
   text-align: center;
   min-width: 90px;
   border-radius: 6px;
   padding: 2px 20px;
+}
+
+.track-tabs a:first-child {
+  margin-left: auto;
+}
+
+.track-tabs a:last-child {
+  margin-right: auto;
 }
 
 .track-tabs a:hover {
